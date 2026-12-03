@@ -11,7 +11,7 @@ What the mod **does**:
 
 What the mod **doesn't do**:
 
-- Change how Weakness effect works on actors that have the Immune to Normal Weapons ability (for example, Ancestral Ghosts)
+- Change how Resist effect works on actors that have the Immune to Normal Weapons ability (for example, Ancestral Ghosts)
 - Change how the effects work with normal weapons
 - Change which spells, items or creatures have the effects, or what they cost
 
