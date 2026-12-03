@@ -54,6 +54,5 @@ I.Combat.addOnHitHandler(function(attack)
     local mult = getMultiplier()
     if mult == 1 then return end
 
-    print(mult)
     damage.health = damage.health * mult
 end)
