@@ -1,0 +1,2 @@
+LOAD: scripts/WeaknessToAllWeapons/load.lua
+PLAYER, NPC, CREATURE: scripts/WeaknessToAllWeapons/actor.lua
