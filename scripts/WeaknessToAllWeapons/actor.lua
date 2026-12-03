@@ -21,20 +21,19 @@ local function isNormalWeaponAttack(attack)
 end
 
 local function getMultiplier()
+    if not effects then
+        effects = types.Actor.activeEffects(self)
+    end
     if not spells then
         spells = types.Actor.spells(self)
     end
 
-    if spells["immune to normal weapons"] then
-        return 1
-    end
-
-    if not effects then
-        effects = types.Actor.activeEffects(self)
-    end
-
     local weakness = effects:getEffect(EFFECT_TYPE.WeaknessToNormalWeapons)
     local resist = effects:getEffect(EFFECT_TYPE.ResistNormalWeapons)
+
+    if spells["immune to normal weapons"] then
+        resist = resist - 100
+    end
 
     local net = resist.magnitude - weakness.magnitude
     if net == 0 then return 1 end
