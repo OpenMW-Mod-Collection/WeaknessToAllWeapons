@@ -30,12 +30,12 @@ local function getMultiplier()
 
     local weakness = effects:getEffect(EFFECT_TYPE.WeaknessToNormalWeapons)
     local resist = effects:getEffect(EFFECT_TYPE.ResistNormalWeapons)
+    local net = resist.magnitude - weakness.magnitude
 
     if spells["immune to normal weapons"] then
-        resist = resist - 100
+        net = net - 100
     end
 
-    local net = resist.magnitude - weakness.magnitude
     if net == 0 then return 1 end
     return math.max(0, 1 - net / 100)
 end
