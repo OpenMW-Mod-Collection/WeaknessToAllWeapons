@@ -8,10 +8,10 @@ What the mod **does**:
 
 - Makes the effects scale all physical health damage, whatever weapon was used
 - Renames the effects to "Resist Physical Damage" and "Weakness to Physical Damage"
+- [Disabled by default] Makes Silver and Adamantite weapons ignore the Resist effect. Adamantite weapons require a mod that makes them magical for this feature to work
 
 What the mod **doesn't do**:
 
-- Change how Resist effect works on actors that have the Immune to Normal Weapons ability (for example, Ancestral Ghosts)
 - Change how the effects work with normal weapons
 - Change which spells, items or creatures have the effects, or what they cost
 

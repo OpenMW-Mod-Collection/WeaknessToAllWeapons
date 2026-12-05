@@ -2,17 +2,16 @@
 local self = require('openmw.self')
 local core = require('openmw.core')
 local types = require('openmw.types')
+local storage = require('openmw.storage')
 local I = require('openmw.interfaces')
 
 local EFFECT_TYPE = core.magic.EFFECT_TYPE
 local SOURCE = I.Combat.ATTACK_SOURCE_TYPES
+local settings = storage.globalSection('SettingsWeaknessToAllWeapons')
 local effects
 local spells
 
-local function isNormalWeaponAttack(attack)
-    local weaponRecord = attack.weapon and types.Weapon.record(attack.weapon)
-    local ammoRecord = attack.ammo and types.Weapon.record(attack.ammo)
-
+local function isNormalWeaponAttack(weaponRecord, ammoRecord)
     -- unarmed / creature attack
     if not weaponRecord and not ammoRecord then return false end
 
@@ -20,7 +19,23 @@ local function isNormalWeaponAttack(attack)
         and not (ammoRecord and (ammoRecord.isMagical or ammoRecord.isSilver))
 end
 
-local function getMultiplier()
+local function isSpecialWeapon(record)
+    if not record then return false end
+
+    local name = record.name:lower()
+    return name:find('silver', 1, true) ~= nil
+        or name:find('adamantium', 1, true) ~= nil
+end
+
+local function skipAttack(attack)
+    return not attack.successful
+        or (
+            attack.sourceType ~= SOURCE.Melee
+            and attack.sourceType ~= SOURCE.Ranged
+        )
+end
+
+local function getMultiplier(weaponRecord, ammoRecord)
     if not effects then
         effects = types.Actor.activeEffects(self)
     end
@@ -30,10 +45,19 @@ local function getMultiplier()
 
     local weakness = effects:getEffect(EFFECT_TYPE.WeaknessToNormalWeapons)
     local resist = effects:getEffect(EFFECT_TYPE.ResistNormalWeapons)
-    local net = resist.magnitude - weakness.magnitude
+    local net = -weakness.magnitude
 
-    if spells["immune to normal weapons"] then
-        net = net - 100
+    local skipResist = settings:get('enableSpecialWeapons')
+        and (isSpecialWeapon(weaponRecord) or isSpecialWeapon(ammoRecord))
+    local skipImmunity = settings:get('ignoreImmunity')
+
+    if not skipResist then
+        local maxWeakness = settings:get('maxWeakness')
+        net = net + math.min(maxWeakness, resist.magnitude)
+    end
+
+    if not skipImmunity and spells["immune to normal weapons"] then
+        net = net + 100
     end
 
     if net == 0 then return 1 end
@@ -41,18 +65,15 @@ local function getMultiplier()
 end
 
 I.Combat.addOnHitHandler(function(attack)
-    if not attack.successful
-        or (attack.sourceType ~= SOURCE.Melee and attack.sourceType ~= SOURCE.Ranged)
-        or isNormalWeaponAttack(attack)
-    then
-        return
-    end
+    if skipAttack(attack) then return end
+
+    local weaponRecord = attack.weapon and types.Weapon.record(attack.weapon)
+    local ammoRecord = attack.ammo and types.Weapon.record(attack.ammo)
+    if isNormalWeaponAttack(weaponRecord, ammoRecord) then return end
 
     local damage = attack.damage
     if not damage then return end
 
-    local mult = getMultiplier()
-    if mult == 1 then return end
-
+    local mult = getMultiplier(weaponRecord, ammoRecord)
     damage.health = damage.health * mult
 end)

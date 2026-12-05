@@ -1,2 +1,5 @@
+MENU: scripts/WeaknessToAllWeapons/settingsMenu.lua
+GLOBAL: scripts/WeaknessToAllWeapons/settingsGlobal.lua
+
 LOAD: scripts/WeaknessToAllWeapons/load.lua
 PLAYER, NPC, CREATURE: scripts/WeaknessToAllWeapons/actor.lua

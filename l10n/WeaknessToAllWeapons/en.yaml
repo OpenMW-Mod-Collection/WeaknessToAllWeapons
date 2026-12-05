@@ -1,0 +1,13 @@
+page_name: Weakness to All Weapons
+page_description: Turns Normal Weapon weakness/resist effects into a universal pysical weakness/resist effect.
+
+group_name: Physical damage
+enableSpecialWeapons_name: Silver and Adamantium Ignore Physical Resistance
+enableSpecialWeapons_desc: |
+  Weapons are filtered by name, so it might raise some false positives.
+
+  For Adamantium weapons to work with this setting, you need to install a mod that makes them non-normal weapons.
+ignoreImmunity_name: Ignore the "Immune to Normal Weapons" Ability
+ignoreImmunity_desc: The same ability that says "Your weapon has no effect" when you hit an immune enemy wtih a normal weapon.
+maxWeakness_name: Maximum Weakness (%)
+maxWeakness_desc: In the base game, armor can't reduce the damage by more than 75%. Magic can behave differently, though!
