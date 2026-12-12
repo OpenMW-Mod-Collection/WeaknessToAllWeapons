@@ -1,5 +1,9 @@
 # Weakness to All Weapons (OpenMW)
 
+## 1.1.1
+
+- Fixed the mod breaking when hitting enemies with h2h
+
 ## 1.1
 
 - Added a setting for Silver and Adamantite weapons skipping the physical resistance

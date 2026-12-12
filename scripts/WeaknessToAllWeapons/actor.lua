@@ -72,7 +72,7 @@ I.Combat.addOnHitHandler(function(attack)
     if isNormalWeaponAttack(weaponRecord, ammoRecord) then return end
 
     local damage = attack.damage
-    if not damage then return end
+    if not damage or not damage.health then return end
 
     local mult = getMultiplier(weaponRecord, ammoRecord)
     damage.health = damage.health * mult
